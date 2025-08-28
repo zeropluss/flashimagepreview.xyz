@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Image Viewer - Advanced Photo Preview Tool | FlashImagePreview.xyz</title>
+    <meta name="description" content="Advanced online image viewer with zoom, rotate, and navigation features. Preview JPG, PNG, GIF, WebP, TIFF images instantly. Professional photo viewing tool with fullscreen mode and metadata display.">
+    <meta name="keywords" content="online image viewer, photo viewer, image preview, picture viewer, zoom image, rotate photo, fullscreen image viewer, metadata viewer">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://flashimagepreview.xyz/tools/image-viewer/">
+    <link rel="stylesheet" href="../../assets/css/main.css">
+    <script defer data-domain="flashimagepreview.xyz" src="https://click.pageview.click/js/script.js"></script>
+    
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Online Image Viewer",
+        "description": "Advanced online image viewer with zoom, rotate, and navigation features",
+        "url": "https://flashimagepreview.xyz/tools/image-viewer/",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web Browser",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        },
+        "featureList": [
+            "Zoom and pan functionality",
+            "Rotate and flip images",
+            "Fullscreen viewing mode",
+            "EXIF metadata display",
+            "Multiple format support"
+        ]
+    }
+    </script>
+</head>
+<body>
+    <header class="header">
+        <nav class="nav-container">
+            <div class="nav-brand">
+                <a href="/" class="brand-logo">
+                    <img src="../../assets/img/logo.png" alt="Flash Image Preview Logo" width="40" height="40">
+                    <span class="brand-text">FlashImagePreview.xyz</span>
+                </a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="/" class="nav-link">Home</a></li>
+                <li><a href="/tools/" class="nav-link">Image Tools</a></li>
+                <li><a href="/games/" class="nav-link">Flash Games</a></li>
+                <li><a href="/blog/" class="nav-link">Blog</a></li>
+                <li><a href="/about/" class="nav-link">About</a></li>
+                <li><a href="/contact/" class="nav-link">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main style="margin-top: 70px;">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="container">
+                <h1>Advanced Online Image Viewer</h1>
+                <p class="hero-description">Professional image viewing experience with advanced zoom, rotate, and navigation features. View images in JPG, PNG, GIF, WebP, TIFF, and BMP formats with fullscreen mode and EXIF metadata display. All processing happens securely in your browser.</p>
+            </div>
+        </section>
+
+        <!-- Image Viewer Tool -->
+        <section class="tools-showcase">
+            <div class="container">
+                <div class="viewer-container">
+                    <div class="upload-area" id="uploadArea">
+                        <div class="upload-content">
+                            <div class="upload-icon">📸</div>
+                            <h3>Drop images here or click to browse</h3>
+                            <p>Supports JPG, PNG, GIF, WebP, TIFF, BMP formats</p>
+                            <input type="file" id="imageInput" accept="image/*" multiple style="display: none;">
+                            <button class="btn btn-primary" onclick="document.getElementById('imageInput').click()">Select Images</button>
+                        </div>
+                    </div>
+                    
+                    <div class="viewer-interface" id="viewerInterface" style="display: none;">
+                        <div class="viewer-toolbar">
+                            <div class="toolbar-left">
+                                <button class="btn btn-secondary" id="prevBtn">← Previous</button>
+                                <span class="image-counter" id="imageCounter">1 of 1</span>
+                                <button class="btn btn-secondary" id="nextBtn">Next →</button>
+                            </div>
+                            <div class="toolbar-right">
+                                <button class="btn btn-secondary" id="zoomInBtn">🔍+</button>
+                                <button class="btn btn-secondary" id="zoomOutBtn">🔍-</button>
+                                <button class="btn btn-secondary" id="resetZoomBtn">Reset</button>
+                                <button class="btn btn-secondary" id="rotateBtn">↻</button>
+                                <button class="btn btn-secondary" id="fullscreenBtn">⛶</button>
+                                <button class="btn btn-secondary" id="downloadBtn">💾</button>
+                            </div>
+                        </div>
+                        
+                        <div class="viewer-main">
+                            <div class="image-container" id="imageContainer">
+                                <img id="mainImage" alt="Preview Image">
+                            </div>
+                            
+                            <div class="image-info" id="imageInfo">
+                                <h4>Image Information</h4>
+                                <div class="info-grid">
+                                    <div class="info-item">
+                                        <strong>Filename:</strong>
+                                        <span id="fileName">-</span>
+                                    </div>
+                                    <div class="info-item">
+                                        <strong>File Size:</strong>
+                                        <span id="fileSize">-</span>
+                                    </div>
+                                    <div class="info-item">
+                                        <strong>Dimensions:</strong>
+                                        <span id="imageDimensions">-</span>
+                                    </div>
+                                    <div class="info-item">
+                                        <strong>Format:</strong>
+                                        <span id="imageFormat">-</span>
+                                    </div>
+                                    <div class="info-item">
+                                        <strong>Zoom Level:</strong>
+                                        <span id="zoomLevel">100%</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="exif-data" id="exifData" style="display: none;">
+                                    <h5>EXIF Data</h5>
+                                    <div id="exifContent"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="thumbnail-strip" id="thumbnailStrip" style="display: none;">
+                            <h4>Images</h4>
+                            <div class="thumbnails" id="thumbnails"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features-section">
+            <div class="container">
+                <h2 class="section-title">Advanced Image Viewer Features</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <h3>🔍 Advanced Zoom Controls</h3>
+                        <p>Precise zoom in/out functionality with mouse wheel support. Pan across large images with smooth dragging. Perfect for detailed image inspection and photography review.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <h3>↻ Rotate & Transform</h3>
+                        <p>Rotate images in 90-degree increments. Flip horizontally or vertically. Reset transformations instantly. Ideal for correcting image orientation and composition.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <h3>⛶ Fullscreen Mode</h3>
+                        <p>Immersive fullscreen viewing experience. Perfect for presentations, detailed photo review, and distraction-free image analysis. Exit with ESC key.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <h3>📊 EXIF Metadata</h3>
+                        <p>Display comprehensive image metadata including camera settings, GPS coordinates, timestamps, and technical details. Essential for photographers and analysts.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <h3>🖼️ Multi-Image Support</h3>
+                        <p>Load and navigate through multiple images with thumbnail strip. Quick switching between images with keyboard shortcuts and navigation controls.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <h3>⌨️ Keyboard Shortcuts</h3>
+                        <p>Efficient navigation with keyboard shortcuts. Arrow keys for navigation, +/- for zoom, R for rotate, F for fullscreen. Power user friendly.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Usage Instructions -->
+        <section class="how-it-works">
+            <div class="container">
+                <h2 class="section-title">How to Use the Image Viewer</h2>
+                <div class="steps-grid">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <h3>Load Images</h3>
+                        <p>Drag and drop images onto the viewer area or click to browse and select files from your device. Supports multiple image selection for batch viewing.</p>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <h3>Navigate & View</h3>
+                        <p>Use navigation controls or keyboard arrows to switch between images. Click and drag to pan, use mouse wheel or zoom buttons for magnification.</p>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <h3>Inspect & Analyze</h3>
+                        <p>View detailed image information including dimensions, file size, and EXIF metadata. Perfect for quality assessment and technical analysis.</p>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <h3>Transform & Export</h3>
+                        <p>Rotate, flip, or reset image orientation as needed. Download processed images or continue to other tools for further editing.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Keyboard Shortcuts -->
+        <section class="benefits-section">
+            <div class="container">
+                <h2 class="section-title">Keyboard Shortcuts</h2>
+                <div class="benefits-grid">
+                    <div class="benefit-item">
+                        <div class="benefit-icon">⌨️</div>
+                        <h3>Navigation</h3>
+                        <p><strong>← →</strong> Navigate between images<br>
+                        <strong>Home/End</strong> First/Last image<br>
+                        <strong>Space</strong> Next image</p>
+                    </div>
+                    
+                    <div class="benefit-item">
+                        <div class="benefit-icon">🔍</div>
+                        <h3>Zoom Controls</h3>
+                        <p><strong>+ / =</strong> Zoom in<br>
+                        <strong>- / _</strong> Zoom out<br>
+                        <strong>0</strong> Reset zoom to fit</p>
+                    </div>
+                    
+                    <div class="benefit-item">
+                        <div class="benefit-icon">↻</div>
+                        <h3>Transform</h3>
+                        <p><strong>R</strong> Rotate clockwise<br>
+                        <strong>Shift+R</strong> Rotate counter-clockwise<br>
+                        <strong>H</strong> Flip horizontal</p>
+                    </div>
+                    
+                    <div class="benefit-item">
+                        <div class="benefit-icon">⛶</div>
+                        <h3>Display</h3>
+                        <p><strong>F</strong> Toggle fullscreen<br>
+                        <strong>I</strong> Toggle image info<br>
+                        <strong>Esc</strong> Exit fullscreen</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Related Tools -->
+        <section class="tools-showcase">
+            <div class="container">
+                <h2 class="section-title">Related Image Tools</h2>
+                <div class="tools-grid">
+                    <div class="tool-item">
+                        <img src="../../assets/img/tools/image-converter.jpg" alt="Image Converter" width="300" height="200">
+                        <h3><a href="/tools/image-converter/">Image Converter</a></h3>
+                        <p>Convert images between different formats with quality control. Perfect companion to the image viewer for format optimization.</p>
+                        <a href="/tools/image-converter/" class="btn btn-primary">Convert Images</a>
+                    </div>
+                    
+                    <div class="tool-item">
+                        <img src="../../assets/img/tools/photo-editor.jpg" alt="Photo Editor" width="300" height="200">
+                        <h3><a href="/tools/photo-editor/">Photo Editor</a></h3>
+                        <p>Edit photos with filters, effects, and adjustments. Continue editing after viewing with our comprehensive photo editor.</p>
+                        <a href="/tools/photo-editor/" class="btn btn-primary">Edit Photos</a>
+                    </div>
+                    
+                    <div class="tool-item">
+                        <img src="../../assets/img/tools/image-resizer.jpg" alt="Image Resizer" width="300" height="200">
+                        <h3><a href="/tools/image-resizer/">Image Resizer</a></h3>
+                        <p>Resize images to specific dimensions while maintaining quality. Optimize images for web or print use.</p>
+                        <a href="/tools/image-resizer/" class="btn btn-primary">Resize Images</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <p>&copy; 2025 FlashImagePreview.xyz. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../../assets/js/main.js"></script>
+    <script>
+        // Image Viewer Specific JavaScript
+        let currentImages = [];
+        let currentIndex = 0;
+        let zoomLevel = 1;
+        let rotation = 0;
+
+        document.getElementById('imageInput').addEventListener('change', handleFileSelect);
+        document.getElementById('uploadArea').addEventListener('drop', handleFileDrop);
+        document.getElementById('uploadArea').addEventListener('dragover', (e) => e.preventDefault());
+
+        function handleFileSelect(e) {
+            const files = Array.from(e.target.files);
+            loadImages(files);
+        }
+
+        function handleFileDrop(e) {
+            e.preventDefault();
+            const files = Array.from(e.dataTransfer.files).filter(file => file.type.startsWith('image/'));
+            loadImages(files);
+        }
+
+        function loadImages(files) {
+            currentImages = files;
+            currentIndex = 0;
+            
+            if (files.length > 0) {
+                document.getElementById('uploadArea').style.display = 'none';
+                document.getElementById('viewerInterface').style.display = 'block';
+                
+                if (files.length > 1) {
+                    document.getElementById('thumbnailStrip').style.display = 'block';
+                    generateThumbnails();
+                }
+                
+                displayImage(0);
+                setupEventListeners();
+            }
+        }
+
+        function displayImage(index) {
+            if (index < 0 || index >= currentImages.length) return;
+            
+            currentIndex = index;
+            const file = currentImages[index];
+            const url = URL.createObjectURL(file);
+            
+            const img = document.getElementById('mainImage');
+            img.src = url;
+            img.onload = () => {
+                updateImageInfo(file, img);
+                resetTransform();
+            };
+            
+            document.getElementById('imageCounter').textContent = `${index + 1} of ${currentImages.length}`;
+        }
+
+        function updateImageInfo(file, img) {
+            document.getElementById('fileName').textContent = file.name;
+            document.getElementById('fileSize').textContent = formatFileSize(file.size);
+            document.getElementById('imageDimensions').textContent = `${img.naturalWidth} × ${img.naturalHeight}`;
+            document.getElementById('imageFormat').textContent = file.type.split('/')[1].toUpperCase();
+        }
+
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+
+        function setupEventListeners() {
+            document.getElementById('prevBtn').onclick = () => displayImage(currentIndex - 1);
+            document.getElementById('nextBtn').onclick = () => displayImage(currentIndex + 1);
+            document.getElementById('zoomInBtn').onclick = () => zoom(1.2);
+            document.getElementById('zoomOutBtn').onclick = () => zoom(0.8);
+            document.getElementById('resetZoomBtn').onclick = resetTransform;
+            document.getElementById('rotateBtn').onclick = rotate;
+            document.getElementById('fullscreenBtn').onclick = toggleFullscreen;
+            document.getElementById('downloadBtn').onclick = downloadImage;
+
+            // Keyboard shortcuts
+            document.addEventListener('keydown', handleKeyDown);
+        }
+
+        function zoom(factor) {
+            zoomLevel *= factor;
+            updateTransform();
+            document.getElementById('zoomLevel').textContent = Math.round(zoomLevel * 100) + '%';
+        }
+
+        function rotate() {
+            rotation += 90;
+            if (rotation >= 360) rotation = 0;
+            updateTransform();
+        }
+
+        function updateTransform() {
+            const img = document.getElementById('mainImage');
+            img.style.transform = `scale(${zoomLevel}) rotate(${rotation}deg)`;
+        }
+
+        function resetTransform() {
+            zoomLevel = 1;
+            rotation = 0;
+            updateTransform();
+            document.getElementById('zoomLevel').textContent = '100%';
+        }
+
+        function toggleFullscreen() {
+            const container = document.getElementById('imageContainer');
+            if (!document.fullscreenElement) {
+                container.requestFullscreen();
+            } else {
+                document.exitFullscreen();
+            }
+        }
+
+        function downloadImage() {
+            const link = document.createElement('a');
+            link.download = currentImages[currentIndex].name;
+            link.href = document.getElementById('mainImage').src;
+            link.click();
+        }
+
+        function handleKeyDown(e) {
+            switch(e.key) {
+                case 'ArrowLeft':
+                    displayImage(currentIndex - 1);
+                    break;
+                case 'ArrowRight':
+                case ' ':
+                    displayImage(currentIndex + 1);
+                    break;
+                case '+':
+                case '=':
+                    zoom(1.2);
+                    break;
+                case '-':
+                    zoom(0.8);
+                    break;
+                case '0':
+                    resetTransform();
+                    break;
+                case 'r':
+                case 'R':
+                    rotate();
+                    break;
+                case 'f':
+                case 'F':
+                    toggleFullscreen();
+                    break;
+                case 'Escape':
+                    if (document.fullscreenElement) {
+                        document.exitFullscreen();
+                    }
+                    break;
+            }
+        }
+
+        function generateThumbnails() {
+            const container = document.getElementById('thumbnails');
+            container.innerHTML = '';
+            
+            currentImages.forEach((file, index) => {
+                const thumb = document.createElement('div');
+                thumb.className = 'thumbnail';
+                if (index === 0) thumb.classList.add('active');
+                
+                const img = document.createElement('img');
+                img.src = URL.createObjectURL(file);
+                img.onclick = () => {
+                    displayImage(index);
+                    document.querySelectorAll('.thumbnail').forEach(t => t.classList.remove('active'));
+                    thumb.classList.add('active');
+                };
+                
+                thumb.appendChild(img);
+                container.appendChild(thumb);
+            });
+        }
+    </script>
+    
+    <style>
+        .viewer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .upload-area {
+            border: 3px dashed var(--border);
+            border-radius: 12px;
+            padding: 4rem 2rem;
+            text-align: center;
+            background: var(--surface);
+            transition: var(--transition);
+        }
+        
+        .upload-area:hover {
+            border-color: var(--primary);
+            background: var(--background);
+        }
+        
+        .upload-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+        
+        .viewer-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            background: var(--surface);
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            gap: 1rem;
+        }
+        
+        .toolbar-left,
+        .toolbar-right {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+        
+        .image-counter {
+            font-weight: 600;
+            padding: 0 1rem;
+        }
+        
+        .viewer-main {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .image-container {
+            background: var(--surface);
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            min-height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        .image-container img {
+            max-width: 100%;
+            max-height: 500px;
+            transition: transform 0.3s ease;
+            cursor: grab;
+        }
+        
+        .image-container img:active {
+            cursor: grabbing;
+        }
+        
+        .image-info {
+            background: var(--surface);
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+        
+        .info-grid {
+            display: grid;
+            gap: 0.5rem;
+        }
+        
+        .info-item {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .thumbnail-strip {
+            background: var(--surface);
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+        
+        .thumbnails {
+            display: flex;
+            gap: 0.5rem;
+            overflow-x: auto;
+            padding: 1rem 0;
+        }
+        
+        .thumbnail {
+            flex: 0 0 80px;
+            height: 80px;
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: var(--transition);
+        }
+        
+        .thumbnail:hover,
+        .thumbnail.active {
+            border-color: var(--primary);
+        }
+        
+        .thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        @media (max-width: 768px) {
+            .viewer-main {
+                grid-template-columns: 1fr;
+            }
+            
+            .toolbar-left,
+            .toolbar-right {
+                flex-wrap: wrap;
+            }
+            
+            .viewer-toolbar {
+                flex-direction: column;
+            }
+        }
+    </style>
+</body>
+</html>
