@@ -1,0 +1,20 @@
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://flashimagepreview.xyz/sitemap.xml
+
+# Block crawling of private directories
+Disallow: /admin/
+Disallow: /api/
+Disallow: /tmp/
+
+# Allow crawling of important resources
+Allow: /assets/
+Allow: /images/
+Allow: /tools/
+Allow: /games/
+Allow: /blog/
+
+# Crawl-delay for all bots
+Crawl-delay: 1
