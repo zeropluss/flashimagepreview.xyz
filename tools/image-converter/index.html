@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Online Image Format Converter | JPG PNG WebP Converter</title>
+    <meta name="description" content="Convert images between formats online. Free JPG to PNG, WebP converter, and more. Fast, secure, and no upload required - works in your browser.">
+    <meta name="keywords" content="image converter, format converter, jpg to png, png to jpg, webp converter, image format conversion">
+    <link rel="canonical" href="https://flashimagepreview.xyz/tools/image-converter/">
+    <link rel="stylesheet" href="../../assets/css/main.css">
+</head>
+<body>
+    <header class="header">
+        <nav class="nav-container">
+            <div class="nav-brand">
+                <a href="/" class="brand-logo">
+                    <img src="../../assets/img/logo.png" alt="Flash Image Preview Logo" width="40" height="40">
+                    <span class="brand-text">FlashImagePreview.xyz</span>
+                </a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="/" class="nav-link">Home</a></li>
+                <li><a href="/tools/" class="nav-link">Image Tools</a></li>
+                <li><a href="/games/" class="nav-link">Flash Games</a></li>
+                <li><a href="/blog/" class="nav-link">Blog</a></li>
+                <li><a href="/about.html" class="nav-link">About</a></li>
+                <li><a href="/contact.html" class="nav-link">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main style="margin-top: 70px;">
+        <section class="tool-hero">
+            <div class="container">
+                <h1>Image Format Converter</h1>
+                <p>Convert images between different formats instantly. Support for JPG, PNG, WebP, GIF, and more.</p>
+            </div>
+        </section>
+
+        <section class="tool-interface">
+            <div class="container">
+                <div class="converter-panel">
+                    <div class="upload-area" id="uploadArea">
+                        <div class="upload-icon">📁</div>
+                        <h3>Drop images here or click to browse</h3>
+                        <p>Support: JPG, PNG, WebP, GIF, BMP, TIFF</p>
+                        <input type="file" id="fileInput" accept="image/*" multiple style="display: none;">
+                        <button class="btn btn-primary" onclick="document.getElementById('fileInput').click()">Select Images</button>
+                    </div>
+
+                    <div class="conversion-options" id="conversionOptions" style="display: none;">
+                        <h3>Conversion Settings</h3>
+                        <div class="format-selector">
+                            <label>Convert to:</label>
+                            <select id="outputFormat">
+                                <option value="jpeg">JPEG (.jpg)</option>
+                                <option value="png">PNG (.png)</option>
+                                <option value="webp">WebP (.webp)</option>
+                                <option value="gif">GIF (.gif)</option>
+                                <option value="bmp">BMP (.bmp)</option>
+                            </select>
+                        </div>
+                        <div class="quality-selector">
+                            <label>Quality: <span id="qualityValue">90</span>%</label>
+                            <input type="range" id="qualitySlider" min="10" max="100" value="90">
+                        </div>
+                        <button class="btn btn-success" id="convertBtn">Convert Images</button>
+                    </div>
+
+                    <div class="results-area" id="resultsArea" style="display: none;">
+                        <h3>Conversion Results</h3>
+                        <div id="resultsList"></div>
+                        <button class="btn btn-primary" id="downloadAllBtn">Download All</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="tool-features">
+            <div class="container">
+                <h2>Supported Formats</h2>
+                <div class="formats-grid">
+                    <div class="format-card">
+                        <h4>JPEG/JPG</h4>
+                        <p>Best for photos with good compression</p>
+                    </div>
+                    <div class="format-card">
+                        <h4>PNG</h4>
+                        <p>Perfect for images with transparency</p>
+                    </div>
+                    <div class="format-card">
+                        <h4>WebP</h4>
+                        <p>Modern format with superior compression</p>
+                    </div>
+                    <div class="format-card">
+                        <h4>GIF</h4>
+                        <p>Great for simple animations</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <p>&copy; 2025 FlashImagePreview.xyz. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Image converter functionality
+        const fileInput = document.getElementById('fileInput');
+        const uploadArea = document.getElementById('uploadArea');
+        const conversionOptions = document.getElementById('conversionOptions');
+        const resultsArea = document.getElementById('resultsArea');
+        const qualitySlider = document.getElementById('qualitySlider');
+        const qualityValue = document.getElementById('qualityValue');
+        
+        let selectedFiles = [];
+
+        fileInput.addEventListener('change', handleFileSelect);
+        uploadArea.addEventListener('dragover', handleDragOver);
+        uploadArea.addEventListener('drop', handleDrop);
+        
+        qualitySlider.addEventListener('input', function() {
+            qualityValue.textContent = this.value;
+        });
+
+        function handleFileSelect(e) {
+            selectedFiles = Array.from(e.target.files);
+            showConversionOptions();
+        }
+
+        function handleDragOver(e) {
+            e.preventDefault();
+            uploadArea.classList.add('drag-over');
+        }
+
+        function handleDrop(e) {
+            e.preventDefault();
+            uploadArea.classList.remove('drag-over');
+            selectedFiles = Array.from(e.dataTransfer.files).filter(file => file.type.startsWith('image/'));
+            showConversionOptions();
+        }
+
+        function showConversionOptions() {
+            if (selectedFiles.length > 0) {
+                conversionOptions.style.display = 'block';
+            }
+        }
+
+        document.getElementById('convertBtn').addEventListener('click', function() {
+            convertImages();
+        });
+
+        function convertImages() {
+            const outputFormat = document.getElementById('outputFormat').value;
+            const quality = parseInt(qualitySlider.value) / 100;
+            const resultsList = document.getElementById('resultsList');
+            
+            resultsList.innerHTML = '';
+            resultsArea.style.display = 'block';
+
+            selectedFiles.forEach((file, index) => {
+                const canvas = document.createElement('canvas');
+                const ctx = canvas.getContext('2d');
+                const img = new Image();
+                
+                img.onload = function() {
+                    canvas.width = img.width;
+                    canvas.height = img.height;
+                    ctx.drawImage(img, 0, 0);
+                    
+                    const mimeType = `image/${outputFormat}`;
+                    const dataURL = canvas.toDataURL(mimeType, quality);
+                    
+                    const resultDiv = document.createElement('div');
+                    resultDiv.className = 'result-item';
+                    resultDiv.innerHTML = `
+                        <span>${file.name} → ${file.name.split('.')[0]}.${outputFormat}</span>
+                        <a href="${dataURL}" download="${file.name.split('.')[0]}.${outputFormat}" class="btn btn-sm">Download</a>
+                    `;
+                    resultsList.appendChild(resultDiv);
+                };
+                
+                img.src = URL.createObjectURL(file);
+            });
+        }
+    </script>
+</body>
+</html>

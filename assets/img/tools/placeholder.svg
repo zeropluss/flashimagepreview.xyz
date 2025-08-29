@@ -1,0 +1,6 @@
+<svg width="350" height="200" viewBox="0 0 350 200" xmlns="http://www.w3.org/2000/svg">
+  <rect width="350" height="200" fill="#f8f9fa"/>
+  <rect x="10" y="10" width="330" height="180" fill="#ffffff" stroke="#dee2e6" stroke-width="2"/>
+  <circle cx="175" cy="100" r="30" fill="#007bff"/>
+  <text x="175" y="140" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#333">Image Tool</text>
+</svg>
